@@ -18,3 +18,10 @@ const curriedSum = curry(sum)
 console.log(curriedSum(1,2,3))
 console.log(curriedSum(1,2)(3))
 console.log(curriedSum(1)(2)(3))
+function debounce(fn, wait) {
+    let timeout
+    return function(...args) {
+        if(timeout) clearTimeout(timeout)
+        timeout = setTimeout(() => {fn.apply(this,args)}, wait)
+    }
+}

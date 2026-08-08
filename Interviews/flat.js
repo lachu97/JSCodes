@@ -35,4 +35,4 @@ function Arrayflat(arr,depth = 1) {
     return result
 }
 let ar = [1,2,[3,4,[4,5,[10,8]]],5]
-console.log(Arrayflat(ar,1))
+console.log(Arrayflat(ar,3))

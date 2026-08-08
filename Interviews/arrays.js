@@ -17,7 +17,7 @@ function product(arr) {
     return result;
 }
 let arr2 = [1,2,0,4,0,5,0,7]
-console.log(product(arr));
+console.log(moveZeros(arr2));
 function moveZeros(arr) {
     let index = 0
     for(let i = 0; i < arr.length; i++) {
@@ -64,4 +64,45 @@ function thirdmax(arr) {
         third: third,
     }
 }
- console.log(thirdmax(arr2));
+ // console.log(thirdmax(arr2));
+function maxProductSubarray(arr) {
+    let minProd = arr[0]
+    let maxProd = arr[0]
+    let maxResult = arr[0]
+    for(let i = 1; i < arr.length; i++) {
+        let tempMax = Math.max(
+            arr[i] * minProd,
+                    arr[i] * maxProd,
+            arr[i]
+        )
+        let tempMin = Math.min(
+            arr[i] * minProd,
+                    arr[i] * maxProd,
+            arr[i]
+        )
+        maxProd = tempMax
+        minProd = tempMin
+        maxResult = Math.max(maxResult,maxProd)
+    }
+    return maxResult
+}
+console.log(maxProductSubarray([1,-2,3,4]))
+function maxSubarray(arr) {
+    let result = arr[0]
+    let curr = arr[0]
+    for(let i = 1; i < arr.length; i++) {
+        curr = Math.max(arr[i] + curr, arr[i])
+        result = Math.max(result, curr)
+    }
+    return result
+}
+function hcf(a,b) {
+    if(b===0) return a
+    return hcf(b,a % b)
+}
+console.log(lcm(2,1))
+function lcm(a,b) {
+    let hc = hcf(Math.abs(a),Math.abs(b))
+    let prod = Math.abs(a) * Math.abs(b)
+    return prod / hc
+}

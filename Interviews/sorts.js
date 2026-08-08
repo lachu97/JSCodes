@@ -106,4 +106,4 @@ function merge2Array(arr1, arr2) {
     }
     return result
 }
-console.log(merge2Array(arr1,arr2));
+console.log(addTwoArrays(arr1,arr2));

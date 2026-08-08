@@ -27,7 +27,7 @@ Array.prototype.myReduce = function(cb,initial) {
     let accumulator = initial !== undefined ? initial : this[0];
     let startIndex = initial !== undefined ? 0 : 1;
 
-    for(let i=startIndex; i< this.length; i++){
+    for(let i= startIndex; i< this.length; i++){
         accumulator = cb(accumulator,this[i], i,this);
     }
     return accumulator;

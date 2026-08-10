@@ -16,8 +16,8 @@ function product(arr) {
     }
     return result;
 }
-let arr2 = [1,2,0,4,0,5,0,7]
-console.log(moveZeros(arr2));
+// let arr2 = [1,2,0,4,0,5,0,7]
+// console.log(moveZeros(arr2));
 function moveZeros(arr) {
     let index = 0
     for(let i = 0; i < arr.length; i++) {
@@ -86,7 +86,7 @@ function maxProductSubarray(arr) {
     }
     return maxResult
 }
-console.log(maxProductSubarray([1,-2,3,4]))
+// console.log(maxProductSubarray([1,-2,3,4]))
 function maxSubarray(arr) {
     let result = arr[0]
     let curr = arr[0]
@@ -106,3 +106,26 @@ function lcm(a,b) {
     let prod = Math.abs(a) * Math.abs(b)
     return prod / hc
 }
+function alternate(arr1,arr2) {
+    let i = 0
+    let j = 0
+    let res = []
+    while(i < arr1.length && j < arr2.length) {
+        res.push(arr1[i])
+        res.push(arr2[j])
+        i++
+        j++
+    }
+    while(i < arr1.length) {
+        res.push(arr1[i])
+        i++
+    }
+    while(j < arr2.length) {
+        res.push(arr2[j])
+        j++
+    }
+    return res
+}
+let arr1 = [1,2,3,4,5];
+let arr2 = [10,11]
+console.log(alternate(arr1,arr2))
